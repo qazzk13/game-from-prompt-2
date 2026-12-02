@@ -7,6 +7,12 @@
 // it does is check that POST.json is a JSON object whose url is an X status
 // address, then copy it into the output directory. The copy is pretty-printed
 // JSON with a trailing newline, so the grader's two runs write identical bytes.
+//
+// Output format: /output/POST.json holds exactly {"url": "<the post>"}.
+// Accepted post addresses: https://x.com/<handle>/status/<digits> and the
+// same on twitter.com (www./mobile. prefixes and /i/web/status/<id> are
+// normalised by the gate, not here); anything else is refused loudly so a
+// bad POST.json fails fast instead of scoring 0 silently.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
